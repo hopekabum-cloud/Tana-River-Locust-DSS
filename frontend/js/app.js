@@ -397,7 +397,7 @@ function chart(id, cfg) {
   S.charts[id] = new Chart($(id), cfg);
 }
 
-const RENDER = { dashboard: renderDashboard, map: renderMapView, farm: () => initFarmAssessment(S.meta.years),
+const RENDER = { dashboard: renderDashboard, national: () => window.initNationalOverview(), map: renderMapView, farm: () => initFarmAssessment(S.meta.years),
                  environment: renderEnvironment, warning: renderWarning, climate: renderClimate, model: renderModel, about: () => {} };
 function currentView() { const v = location.hash.replace("#", ""); return RENDER[v] ? v : "dashboard"; }
 function showView() {

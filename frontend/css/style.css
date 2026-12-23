@@ -120,3 +120,319 @@ footer p { margin: 4px auto; max-width: 900px; }
 .farm-disclaimer { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
 .farm-result-status { font-weight:700; color:#8a4d12; }
 @media (max-width:760px) { .farm-map-toolbar { grid-template-columns:1fr; } .farm-actions { grid-column:1; } .farm-map { min-height:380px; height:58vh; } }
+
+
+
+/* NATIONAL KENYA OVERVIEW */
+.national-intro { margin-bottom: 18px; }
+.national-layout { align-items: stretch; }
+.national-map { min-height: 620px; height: 68vh; }
+.national-side { min-width: 260px; }
+.national-attribution { margin-top: 9px; }
+.national-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid #deded4;
+  color: #59634f;
+}
+.national-number {
+  font-size: 2.2rem;
+  line-height: 1;
+  font-weight: 700;
+  color: #526348;
+}
+.national-info { padding: 16px 0; }
+.national-info h3 { margin-bottom: 8px; }
+.coverage-panel {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f0f1e9;
+  border: 1px solid #dce1d4;
+}
+.coverage-panel h3 { margin-top: 0; }
+.coverage-panel p { font-size: 0.9rem; line-height: 1.55; }
+.coverage-status {
+  padding: 12px;
+  background: #f0f1e9;
+  border-left: 3px solid #a46d28;
+  line-height: 1.55;
+}
+.national-legend {
+  background: rgba(255,255,255,0.95);
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+  line-height: 1.8;
+  font-size: 12px;
+}
+.legend-county, .legend-lower {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.legend-county {
+  border: 2px solid #66745d;
+  background: #dce4d5;
+}
+.legend-lower {
+  border-top: 3px dashed #a46d28;
+}
+@media (max-width: 850px) {
+  .national-map { min-height: 430px; height: 55vh; }
+  .national-side { min-width: 0; }
+}
+
+
+
+/* ==========================================================
+   THEME C — WARM NEUTRAL, SAGE AND OLIVE
+   Interface refresh. Existing application layout preserved.
+   ========================================================== */
+
+:root {
+  --green: #53664d;
+  --green-2: #687c5c;
+  --gold: #b28a4a;
+  --bg: #f5f4ee;
+  --ink: #273027;
+  --muted: #697166;
+  --line: #e1e2d8;
+}
+
+body {
+  background: #f5f4ee;
+  color: #273027;
+}
+
+.topbar {
+  background: #fbfaf6;
+  color: #273027;
+  border-bottom: 1px solid #e1e2d8;
+  box-shadow: 0 2px 12px rgba(45, 55, 42, .045);
+  position: relative;
+  z-index: 500;
+}
+
+.topbar-inner {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand { color: #344333; }
+.brand small { color: #778071; }
+
+nav a {
+  color: #596453;
+  transition: background .18s ease, color .18s ease;
+}
+
+nav a:hover {
+  color: #354331;
+  background: #edf0e8;
+}
+
+nav a.active {
+  color: #354331;
+  background: #e9eee5;
+  box-shadow: inset 0 -2px 0 #9aab87;
+}
+
+.year-box label { color: #65705f; }
+
+main {
+  padding-top: 26px;
+}
+
+.card {
+  background: #fffefa;
+  border-color: #e3e3d9;
+  border-radius: 15px;
+  box-shadow: 0 3px 14px rgba(52, 63, 46, .045);
+}
+
+.hero {
+  background: #e9eee4;
+  color: #29372a;
+  border: 1px solid #dce4d6;
+  border-radius: 16px;
+}
+
+.hero h1 { color: #2f4030; }
+
+.hero p {
+  color: #5c6958;
+}
+
+.eyebrow {
+  color: #718063 !important;
+}
+
+.hero .eyebrow {
+  color: #718063 !important;
+}
+
+.btn {
+  border-radius: 9px;
+  transition: transform .15s ease, background .15s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn.gold {
+  background: #c1a16b;
+  color: #25281f;
+}
+
+.btn.ghost {
+  color: #40513d;
+  border-color: #aab7a2;
+}
+
+.farm-intro .eyebrow {
+  color: #718063 !important;
+}
+
+select,
+input[type="search"],
+input[type="text"] {
+  border-color: #dfe2d8;
+  border-radius: 9px;
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid rgba(117, 139, 100, .24);
+  outline-offset: 1px;
+}
+
+input[type="range"] { accent-color: #748867; }
+
+.big { color: #53664d; }
+
+.year-step button {
+  border-radius: 10px;
+  color: #53664d;
+  cursor: pointer;
+}
+
+.risk-card {
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(45, 55, 42, .035);
+}
+
+.map {
+  background: #e9e9df;
+}
+
+.farm-actions .btn,
+.farm-search .btn {
+  background: #edf0e8;
+  color: #455640;
+  border-color: #dce2d5;
+}
+
+.farm-actions .upload-btn {
+  background: #f3efe4;
+  color: #705c37;
+  border-color: #e7deca;
+}
+
+.farm-side > .btn.gold {
+  background: #c1a16b;
+}
+
+.coverage-panel {
+  background: #f0f2eb;
+  border-color: #dfe4d9;
+}
+
+footer {
+  background: #fbfaf6;
+  border-top-color: #e3e3d9;
+}
+
+@media (max-width: 900px) {
+  .topbar-inner {
+    align-items: flex-start;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+  }
+  .year-box {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 14px 12px 28px;
+  }
+  .topbar {
+    padding: 0 12px;
+  }
+  nav a {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .hero {
+    padding: 20px;
+  }
+  .hero h1 {
+    font-size: 23px;
+  }
+}
+
+
+/* MODEL AND CLIMATE TRANSPARENCY */
+.research-panel {
+  margin: 22px 0;
+  padding: 22px;
+  border: 1px solid #dce1d4;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #394638;
+  overflow-x: auto;
+}
+.research-panel h2, .research-panel h3 {
+  color: #526348;
+  margin: 18px 0 10px;
+}
+.research-panel h2 { margin-top: 0; }
+.research-muted { color: #70796c; line-height: 1.6; }
+.research-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 22px;
+  font-size: 0.9rem;
+}
+.research-table th, .research-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e3e5dc;
+  text-align: left;
+}
+.research-table th {
+  background: #edf0e8;
+  color: #43513e;
+}
+.research-notice {
+  margin: 16px 0;
+  padding: 14px;
+  border-left: 4px solid #a47a3c;
+  background: #f5f1e7;
+  border-radius: 5px;
+  line-height: 1.6;
+}
+@media(max-width:700px) {
+  .research-panel { padding: 14px; }
+  .research-table { font-size: 0.8rem; }
+  .research-table th, .research-table td { padding: 7px; }
+}

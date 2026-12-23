@@ -18,6 +18,7 @@
     </a>
     <nav id="nav" aria-label="Main">
       <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#national" data-view="national">Kenya Overview</a>
       <a href="#map" data-view="map">Historical Risk Maps</a>
       <a href="#farm" data-view="farm">Farm Assessment</a>
       <a href="#environment" data-view="environment">Environmental Factors</a>
@@ -71,6 +72,59 @@
   </div>
 </section>
 
+
+<!-- NATIONAL KENYA OVERVIEW ----------------------------------------------->
+<section id="view-national" class="view" hidden>
+  <div class="card national-intro">
+    <p class="eyebrow">National administrative overview</p>
+    <h2>Explore Kenya's 47 counties</h2>
+    <p class="lead">
+      Select a county to explore its geographic location. County boundaries
+      provide national geographic context; they do not represent locust-risk
+      predictions.
+    </p>
+  </div>
+
+  <div class="row national-layout">
+    <div class="card map-card grow">
+      <div id="national-map" class="map national-map"></div>
+      <p class="small national-attribution">
+        County boundaries: geoBoundaries Open, Kenya ADM1.
+        Map backgrounds: OpenStreetMap, CARTO and Esri.
+      </p>
+    </div>
+
+    <aside class="card side national-side">
+      <h2>County explorer</h2>
+      <label class="lbl" for="national-county">Choose a county</label>
+      <select id="national-county">
+        <option value="">Select a county…</option>
+      </select>
+
+      <div class="national-stat">
+        <span class="national-number">47</span>
+        <span>county boundaries loaded</span>
+      </div>
+
+      <div id="national-county-info" class="national-info">
+        <h3>Kenya</h3>
+        <p>Select a county on the map or from the list.</p>
+      </div>
+
+      <div class="coverage-panel">
+        <h3>Research data coverage</h3>
+        <p><b>Available:</b> Existing Lower Tana research layers, 2018–2024.</p>
+        <p><b>Not yet available:</b> Validated national locust-risk maps for all 47 counties.</p>
+        <p class="small">
+          The highlighted Lower Tana study boundary identifies the area
+          covered by the existing research. It does not imply that the
+          whole of Tana River County or any other county is fully covered.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <!-- RISK MAP --------------------------------------------------------------->
 <section id="view-map" class="view" hidden>
   <div class="row">
@@ -108,7 +162,7 @@
 <section id="view-farm" class="view" hidden>
   <div class="farm-intro card">
     <div><p class="eyebrow">Interactive area assessment</p><h2>Draw your farm or area on the map</h2>
-    <p class="lead">Choose a county or search for a place, switch between OpenStreetMap and satellite imagery, then draw your farm boundary. You can also upload a GeoJSON boundary.</p></div>
+    <p class="lead">Choose a county or search for a place, switch between OpenStreetMap and satellite imagery, then draw your farm boundary. You can also upload a GeoJSON or KML boundary.</p></div>
     <p class="small"><b>Coverage notice:</b> the current research risk rasters cover Lower Tana only (2018–2024). Areas elsewhere in Kenya can be drawn and viewed, but this version will not invent a risk result outside the supported study area.</p>
   </div>
   <div class="row">
@@ -117,7 +171,7 @@
         <label class="lbl" for="farm-county">Zoom to county</label><select id="farm-county"><option value="">Select a county…</option></select>
         <label class="lbl" for="farm-search">Search a town, ward or place</label><div class="farm-search"><input id="farm-search" type="search" placeholder="e.g. Eldoret, Lodwar, Hola"><button type="button" class="btn" id="farm-search-btn">Find</button></div>
         <div class="farm-actions"><button type="button" class="btn" id="farm-draw">Start drawing</button><button type="button" class="btn" id="farm-finish" disabled>Finish boundary</button><button type="button" class="btn" id="farm-undo" disabled>Undo point</button><button type="button" class="btn" id="farm-clear">Clear</button>
-        <label class="btn upload-btn" for="farm-upload">Upload GeoJSON</label><input id="farm-upload" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden></div>
+        <label class="btn upload-btn" for="farm-upload">Upload boundary</label><input id="farm-upload" type="file" accept=".geojson,.json,.kml,application/geo+json,application/json,application/vnd.google-earth.kml+xml" hidden></div>
       </div>
       <div id="farm-map" class="map farm-map"></div>
       <p id="farm-map-status" class="small farm-map-status" aria-live="polite">Select a county or search for a location, then start drawing. Click the map to add boundary points.</p>
@@ -279,6 +333,8 @@
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/vendor/chart.umd.min.js"></script>
 <script src="/js/farm_assessment.js"></script>
+<script src="/js/national_overview.js"></script>
+<script src="/js/model_climate_details.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>

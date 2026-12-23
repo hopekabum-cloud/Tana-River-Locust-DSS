@@ -103,6 +103,16 @@ def meta():
     return jsonify(META)
 
 
+
+@app.route("/api/counties")
+def kenya_counties():
+    """Return Kenya's 47 ADM1 county polygons; geography only."""
+    p = DATA / "boundaries" / "kenya_counties.geojson"
+    if not p.exists():
+        return jsonify(error="Kenya county boundary file missing."), 404
+    return send_file(p, mimetype="application/geo+json", max_age=86400)
+
+
 @app.route("/api/boundary")
 def boundary():
     p = DATA / "boundaries" / "lower_tana_basin.geojson"
@@ -384,6 +394,29 @@ def not_found(e):
     if request.path.startswith("/api/"):
         return jsonify(error="Not found.", path=request.path), 404
     return e
+
+
+
+
+@app.route("/api/model-details")
+def model_details():
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "data" / "model.json"
+    return send_file(p, mimetype="application/json", max_age=3600)
+
+
+@app.route("/api/model-importance")
+def model_importance():
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "data" / "importance.json"
+    return send_file(p, mimetype="application/json", max_age=3600)
+
+
+@app.route("/api/climate-metadata")
+def climate_metadata():
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "data" / "climate" / "climate.json"
+    return send_file(p, mimetype="application/json", max_age=3600)
 
 
 if __name__ == "__main__":

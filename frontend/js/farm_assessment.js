@@ -24,7 +24,7 @@ function initFarmAssessment(years) {
     farmEl("farm-undo").addEventListener("click", undoFarmPoint);
     farmEl("farm-clear").addEventListener("click", clearFarm);
     farmEl("farm-assess").addEventListener("click", assessFarm);
-    farmEl("farm-upload").addEventListener("change", importFarmGeoJSON);
+    farmEl("farm-upload").addEventListener("change", importFarmBoundary);
     farmEl("farm-search-btn").addEventListener("click", () => searchFarmPlace(farmEl("farm-search").value));
     farmEl("farm-search").addEventListener("keydown", (e) => { if (e.key === "Enter") searchFarmPlace(farmEl("farm-search").value); });
     county.addEventListener("change", () => { if (county.value) searchFarmPlace(`${county.value} County, Kenya`); });
@@ -43,6 +43,120 @@ function createFarmMap() {
   L.control.scale({ imperial: false }).addTo(farmMap);
   farmMap.on("click", (e) => { if (farmDrawing) addFarmPoint(e.latlng); });
   farmMap.on("dblclick", (e) => { if (farmDrawing && farmPoints.length >= 3) { L.DomEvent.stop(e); finishFarmDrawing(); } });
+}
+
+
+// Approximate geodesic polygon area in square kilometres.
+// Supports Polygon, MultiPolygon and interior rings.
+function farmRingAreaKm2(ring) {
+  const R = 6371.0088;
+  if (!ring || ring.length < 4) return 0;
+  let total = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], b = ring[i + 1];
+    const lon1 = a[0] * Math.PI / 180;
+    const lon2 = b[0] * Math.PI / 180;
+    const lat1 = a[1] * Math.PI / 180;
+    const lat2 = b[1] * Math.PI / 180;
+    total += (lon2 - lon1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+  }
+  return Math.abs(total * R * R / 2);
+}
+
+function farmGeometryAreaKm2(geometry) {
+  if (!geometry) return 0;
+  const polygons = geometry.type === "Polygon"
+    ? [geometry.coordinates]
+    : geometry.type === "MultiPolygon"
+      ? geometry.coordinates
+      : [];
+
+  let total = 0;
+  polygons.forEach(rings => {
+    if (!rings || !rings.length) return;
+    total += farmRingAreaKm2(rings[0]);
+    rings.slice(1).forEach(hole => {
+      total -= farmRingAreaKm2(hole);
+    });
+  });
+  return Math.max(0, total);
+}
+
+function farmAreaLabel(geometry) {
+  const area = farmGeometryAreaKm2(geometry);
+  if (!Number.isFinite(area)) return "Area unavailable";
+  return area.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " km² (approx.)";
+}
+
+// Convert KML Polygon elements into GeoJSON geometry.
+function parseFarmKML(kmlText) {
+  const xml = new DOMParser().parseFromString(kmlText, "application/xml");
+  if (xml.querySelector("parsererror")) {
+    throw new Error("The KML file could not be read.");
+  }
+
+  const polygons = Array.from(
+    xml.getElementsByTagNameNS("*", "Polygon")
+  );
+
+  if (!polygons.length) {
+    throw new Error("No polygon boundary was found in this KML file.");
+  }
+
+  function readCoordinates(element) {
+    const text = element?.textContent?.trim();
+    if (!text) return [];
+
+    return text.split(/\s+/).map(tuple => {
+      const values = tuple.split(",").map(Number);
+      if (values.length < 2 ||
+          !Number.isFinite(values[0]) ||
+          !Number.isFinite(values[1])) {
+        throw new Error("The KML contains invalid coordinates.");
+      }
+      return [values[0], values[1]];
+    });
+  }
+
+  const result = [];
+
+  polygons.forEach(poly => {
+    const outer = poly.getElementsByTagNameNS("*", "outerBoundaryIs")[0];
+    const outerCoords = outer?.getElementsByTagNameNS("*", "coordinates")[0];
+
+    if (!outerCoords) return;
+
+    const rings = [readCoordinates(outerCoords)];
+
+    Array.from(poly.getElementsByTagNameNS("*", "innerBoundaryIs"))
+      .forEach(inner => {
+        const coords = inner.getElementsByTagNameNS("*", "coordinates")[0];
+        if (coords) rings.push(readCoordinates(coords));
+      });
+
+    rings.forEach(ring => {
+      if (ring.length < 3) {
+        throw new Error("A KML polygon has fewer than three boundary points.");
+      }
+      const first = ring[0], last = ring[ring.length - 1];
+      if (first[0] !== last[0] || first[1] !== last[1]) {
+        ring.push([...first]);
+      }
+    });
+
+    result.push(rings);
+  });
+
+  if (!result.length) {
+    throw new Error("No valid KML polygon geometry was found.");
+  }
+
+  return result.length === 1
+    ? { type: "Polygon", coordinates: result[0] }
+    : { type: "MultiPolygon", coordinates: result };
 }
 
 function farmStatus(message) { farmEl("farm-map-status").textContent = message; }
@@ -87,7 +201,7 @@ function finishFarmDrawing() {
   farmEl("farm-finish").disabled = true;
   farmEl("farm-undo").disabled = true;
   farmEl("farm-assess").disabled = false;
-  farmStatus(`Boundary ready (${farmPoints.length} vertices). Select Assess selected area to check available research coverage.`);
+  farmStatus(`Boundary ready (${farmPoints.length} vertices). Approximate area: ${farmAreaLabel(currentFarmGeometry())}. Select Assess selected area to check available research coverage.`);
 }
 function clearFarm(showMessage = true) {
   farmDrawing = false;
@@ -117,24 +231,51 @@ function setImportedGeometry(geometry) {
   const layer = feature.getLayers()[0];
   farmMap.fitBounds(layer.getBounds(), { padding: [20, 20] });
   farmEl("farm-assess").disabled = false;
-  farmStatus("GeoJSON boundary loaded. Select Assess selected area to check available research coverage.");
+  farmStatus(`Boundary loaded. Approximate area: ${farmAreaLabel(geometry)}. Select Assess selected area to check available research coverage.`);
 }
-async function importFarmGeoJSON(event) {
+
+async function importFarmBoundary(event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
+
   try {
-    const data = JSON.parse(await file.text());
     let geometry;
-    if (data.type === "Feature") geometry = data.geometry;
-    else if (data.type === "FeatureCollection") {
-      const fs = (data.features || []).filter((f) => f.geometry && ["Polygon", "MultiPolygon"].includes(f.geometry.type));
-      if (fs.length !== 1) throw new Error("Please upload a GeoJSON Feature or a FeatureCollection containing exactly one polygon feature.");
-      geometry = fs[0].geometry;
-    } else geometry = data;
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (extension === "kml") {
+      geometry = parseFarmKML(await file.text());
+    } else {
+      const data = JSON.parse(await file.text());
+
+      if (data.type === "Feature") {
+        geometry = data.geometry;
+      } else if (data.type === "FeatureCollection") {
+        const features = (data.features || []).filter(
+          f => f.geometry &&
+          ["Polygon", "MultiPolygon"].includes(f.geometry.type)
+        );
+
+        if (features.length !== 1) {
+          throw new Error(
+            "Please upload a GeoJSON Feature or a FeatureCollection " +
+            "containing exactly one polygon feature."
+          );
+        }
+        geometry = features[0].geometry;
+      } else {
+        geometry = data;
+      }
+    }
+
     setImportedGeometry(geometry);
-  } catch (err) { farmStatus(`Could not load boundary: ${err.message}`); }
+
+  } catch (err) {
+    farmStatus(`Could not load boundary: ${err.message}`);
+  }
+
   event.target.value = "";
 }
+
 async function searchFarmPlace(query) {
   const q = (query || "").trim();
   if (!q) { farmStatus("Enter a county, town or place name first."); return; }
