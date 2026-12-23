@@ -23,3 +23,11 @@ or New > Web Service with build command `pip install -r requirements.txt` and st
 /api/health, /api/years, /api/meta, /api/boundary, /api/risk/<year>, /api/risk/<year>/<classes|high_very_high|score>.png,
 /api/statistics, /api/statistics/<year>, /api/environment, /api/environment/<variable>/<year>.png,
 /api/model, /api/importance, /api/climate, /api/climate/map/<file>.png, /api/point?year=&lat=&lng=, /api/download/<year>/<classes|score>
+
+
+## Farm polygon assessment (initial implementation)
+The Farm Assessment view lets a user zoom to a Kenyan county/place, draw a polygon or upload a GeoJSON Polygon/MultiPolygon, and request a summary from the existing annual raster arrays. The current assessment endpoint is deliberately limited to the existing Lower Tana grid (2018–2024). Areas outside that raster return an explicit unsupported-coverage response; they are not extrapolated to Kenya.
+
+The map uses OpenStreetMap and Esri World Imagery tile services. Place lookup uses the public Nominatim search service and is subject to its usage policy and availability.
+
+The current CMIP6 products in `data/projections/` are period-based (2025–2032, 2033–2040 and 2025–2040) and bounded to the existing Lower Tana study extent. They are not annual Kenya-wide layers.

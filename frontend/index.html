@@ -19,6 +19,7 @@
     <nav id="nav" aria-label="Main">
       <a href="#dashboard" data-view="dashboard">Dashboard</a>
       <a href="#map" data-view="map">Historical Risk Maps</a>
+      <a href="#farm" data-view="farm">Farm Assessment</a>
       <a href="#environment" data-view="environment">Environmental Factors</a>
       <a href="#warning" data-view="warning">Early Warning</a>
       <a href="#climate" data-view="climate">Climate Projections</a>
@@ -98,6 +99,35 @@
       <h3>Downloads</h3>
       <p class="small"><a id="dl-classes" href="#">Risk class GeoTIFF</a> · <a id="dl-score" href="#">Suitability score GeoTIFF</a></p>
       <p class="small">Click the map to read the class, score and environmental values at a location.</p>
+    </aside>
+  </div>
+</section>
+
+
+<!-- FARM ASSESSMENT -------------------------------------------------------->
+<section id="view-farm" class="view" hidden>
+  <div class="farm-intro card">
+    <div><p class="eyebrow">Interactive area assessment</p><h2>Draw your farm or area on the map</h2>
+    <p class="lead">Choose a county or search for a place, switch between OpenStreetMap and satellite imagery, then draw your farm boundary. You can also upload a GeoJSON boundary.</p></div>
+    <p class="small"><b>Coverage notice:</b> the current research risk rasters cover Lower Tana only (2018–2024). Areas elsewhere in Kenya can be drawn and viewed, but this version will not invent a risk result outside the supported study area.</p>
+  </div>
+  <div class="row">
+    <div class="card map-card grow">
+      <div class="farm-map-toolbar">
+        <label class="lbl" for="farm-county">Zoom to county</label><select id="farm-county"><option value="">Select a county…</option></select>
+        <label class="lbl" for="farm-search">Search a town, ward or place</label><div class="farm-search"><input id="farm-search" type="search" placeholder="e.g. Eldoret, Lodwar, Hola"><button type="button" class="btn" id="farm-search-btn">Find</button></div>
+        <div class="farm-actions"><button type="button" class="btn" id="farm-draw">Start drawing</button><button type="button" class="btn" id="farm-finish" disabled>Finish boundary</button><button type="button" class="btn" id="farm-undo" disabled>Undo point</button><button type="button" class="btn" id="farm-clear">Clear</button>
+        <label class="btn upload-btn" for="farm-upload">Upload GeoJSON</label><input id="farm-upload" type="file" accept=".geojson,.json,application/geo+json,application/json" hidden></div>
+      </div>
+      <div id="farm-map" class="map farm-map"></div>
+      <p id="farm-map-status" class="small farm-map-status" aria-live="polite">Select a county or search for a location, then start drawing. Click the map to add boundary points.</p>
+    </div>
+    <aside class="card side farm-side">
+      <h2>Assessment settings</h2>
+      <label class="lbl" for="farm-year">Historical risk year</label><select id="farm-year"></select>
+      <p class="small">The current raster assessment uses the selected historical year. Future CMIP6 products are period-based exploratory projections and are not yet available as annual farm-level surfaces.</p>
+      <button type="button" class="btn gold" id="farm-assess" disabled>Assess selected area</button>
+      <div id="farm-results" class="farm-results" aria-live="polite"><p class="small">Draw or upload a polygon to begin.</p></div>
     </aside>
   </div>
 </section>
@@ -248,6 +278,7 @@
 
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/farm_assessment.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>
