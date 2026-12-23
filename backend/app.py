@@ -253,6 +253,132 @@ def point():
                    score=round(score, 4) if np.isfinite(score) else None, environment=env)
 
 
+# ------------------------------------------------------------------ farm polygon assessment
+def _ring_mask(ring, xx, yy):
+    """Return raster-cell centres inside a GeoJSON linear ring (vectorised ray casting)."""
+    coords = np.asarray(ring, dtype=float)
+    if coords.ndim != 2 or coords.shape[0] < 4 or coords.shape[1] < 2:
+        raise ValueError("Each polygon ring must contain at least four [longitude, latitude] positions.")
+    coords = coords[:, :2]
+    if not np.isfinite(coords).all():
+        raise ValueError("Polygon coordinates must be finite numbers.")
+    if np.any(np.abs(coords[:, 0]) > 180) or np.any(np.abs(coords[:, 1]) > 90):
+        raise ValueError("Polygon coordinates must be longitude/latitude values (EPSG:4326).")
+    if not np.allclose(coords[0], coords[-1]):
+        coords = np.vstack([coords, coords[0]])
+    inside = np.zeros(xx.shape, dtype=bool)
+    x1, y1 = coords[:-1, 0], coords[:-1, 1]
+    x2, y2 = coords[1:, 0], coords[1:, 1]
+    for ax, ay, bx, by in zip(x1, y1, x2, y2):
+        crosses = (ay > yy) != (by > yy)
+        x_cross = (bx - ax) * (yy - ay) / ((by - ay) if by != ay else 1e-30) + ax
+        inside ^= crosses & (xx < x_cross)
+    return inside
+
+def _geometry_mask(geometry):
+    """Rasterise GeoJSON Polygon/MultiPolygon to the current ~500 m grid centres."""
+    if not isinstance(geometry, dict):
+        raise ValueError("A GeoJSON Polygon or MultiPolygon geometry is required.")
+    kind = geometry.get("type")
+    coords = geometry.get("coordinates")
+    if kind not in ("Polygon", "MultiPolygon") or not isinstance(coords, list):
+        raise ValueError("Only GeoJSON Polygon and MultiPolygon geometries are supported.")
+    if GRID.get("width") is None or GRID.get("height") is None or GRID.get("res") is None:
+        raise ValueError("The study-area raster grid metadata is incomplete.")
+    rows, cols = np.indices((int(GRID["height"]), int(GRID["width"])))
+    xx = GRID["left"] + (cols + 0.5) * GRID["res"]
+    yy = GRID["top"] - (rows + 0.5) * GRID["res"]
+    polygons = [coords] if kind == "Polygon" else coords
+    if not polygons:
+        raise ValueError("The polygon geometry is empty.")
+    mask = np.zeros(xx.shape, dtype=bool)
+    total_vertices = 0
+    for polygon in polygons:
+        if not polygon or not isinstance(polygon, list):
+            raise ValueError("Each polygon must contain an exterior ring.")
+        total_vertices += sum(len(ring) for ring in polygon if isinstance(ring, list))
+        if total_vertices > 5000:
+            raise ValueError("The boundary has too many vertices (maximum 5,000). Simplify it and try again.")
+        part = _ring_mask(polygon[0], xx, yy)
+        for hole in polygon[1:]:
+            part &= ~_ring_mask(hole, xx, yy)
+        mask |= part
+    return mask
+
+@app.route("/api/farm/assess", methods=["POST"])
+def farm_assess():
+    """Summarise existing Lower Tana raster outputs inside a user-drawn farm polygon.
+
+    This endpoint deliberately does not extrapolate the Lower Tana model to the rest
+    of Kenya. It reports unsupported/partial coverage instead of inventing predictions.
+    """
+    payload = request.get_json(silent=True) or {}
+    try:
+        year = int(payload.get("year"))
+    except (TypeError, ValueError):
+        return jsonify(error="Choose a valid assessment year."), 400
+    bad = year_or_404(year)
+    if bad:
+        return bad
+    geometry = payload.get("geometry")
+    try:
+        polygon_mask = _geometry_mask(geometry)
+    except (ValueError, TypeError, KeyError) as exc:
+        return jsonify(error=str(exc)), 400
+    total_cells = int(polygon_mask.sum())
+    if total_cells == 0:
+        return jsonify(status="too_small_or_outside_grid",
+                       message="The drawn area contains no cell centres on the current ~500 m Lower Tana grid. It may be outside the study area or smaller than the raster resolution.",
+                       grid_resolution_degrees=GRID.get("res")), 200
+    i = YEARS.index(year)
+    if CLS is None:
+        return jsonify(status="unavailable", message="Risk arrays are not available."), 503
+    valid = polygon_mask & (CLS[i] > 0)
+    valid_cells = int(valid.sum())
+    coverage = 100.0 * valid_cells / total_cells if total_cells else 0.0
+    if valid_cells == 0:
+        return jsonify(status="unsupported_area", coverage_pct=0.0, polygon_grid_cells=total_cells,
+                       valid_grid_cells=0, message="This farm is outside the current Lower Tana research coverage. A Kenya-wide validated risk surface has not yet been added; no risk class has been estimated."), 200
+    class_rows = []
+    for code, meta in sorted(CLASS_BY_CODE.items()):
+        n = int(np.count_nonzero(valid & (CLS[i] == int(code))))
+        class_rows.append({"code": int(code), "name": meta["name"], "colour": meta["colour"],
+                           "cells": n, "percent_of_covered_cells": round(100.0 * n / valid_cells, 2),
+                           "guidance": meta.get("guidance", "")})
+    score_mean = None
+    if SCORE is not None:
+        vals = SCORE[i][valid]
+        vals = vals[np.isfinite(vals)]
+        if vals.size:
+            score_mean = round(float(np.mean(vals)), 5)
+    env = []
+    for key, arr in ENV_ARR.items():
+        if arr is None:
+            continue
+        layer = arr[0 if ENV_BY_KEY[key].get("static") else min(i, arr.shape[0] - 1)]
+        vals = layer[valid]
+        vals = vals[np.isfinite(vals)]
+        if not vals.size:
+            continue
+        meta = ENV_BY_KEY[key]
+        categories = meta.get("categories", [])
+        if categories:
+            values, counts = np.unique(vals.astype(int), return_counts=True)
+            mode_code = int(values[int(np.argmax(counts))])
+            label = next((c.get("label", c.get("name")) for c in categories if int(c.get("code", -999)) == mode_code), str(mode_code))
+            value = {"type": "modal_class", "code": mode_code, "label": label}
+        else:
+            value = {"type": "mean", "value": round(float(np.mean(vals)), 4)}
+        env.append({"key": key, "label": meta.get("label", key), "unit": meta.get("unit", ""),
+                    "source": meta.get("source", "Not documented"), "value": value})
+    return jsonify(status="assessed" if coverage >= 99.9 else "partial_coverage", year=year,
+                   study_area=META.get("study_area"), coverage_pct=round(coverage, 2),
+                   polygon_grid_cells=total_cells, valid_grid_cells=valid_cells,
+                   approximate_grid_resolution="~500 m", mean_ensemble_score=score_mean,
+                   risk_classes=class_rows, environmental_summary=env,
+                   limitation="Assessment uses existing precomputed Lower Tana research rasters only. It is not a Kenya-wide prediction, a confirmed infestation, or a calibrated probability of occurrence.")
+
+
 @app.errorhandler(404)
 def not_found(e):
     if request.path.startswith("/api/"):

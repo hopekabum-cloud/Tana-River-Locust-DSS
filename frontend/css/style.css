@@ -93,3 +93,30 @@ footer p { margin: 4px auto; max-width: 900px; }
   .map.large { height: 60vh; min-height: 360px; }
   .hero h1 { font-size: 22px; }
 }
+
+
+/* Farm polygon assessment */
+.farm-intro { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:18px; }
+.farm-intro > div { flex: 2 1 420px; }
+.farm-intro > p { flex: 1 1 260px; margin:0; }
+.farm-intro .eyebrow { margin:0 0 5px; color:var(--green-2) !important; }
+.farm-intro h2 { margin:0 0 8px; }
+.farm-map-toolbar { padding:14px 18px; display:grid; grid-template-columns: minmax(160px, 0.8fr) minmax(200px, 1.2fr); gap:8px 12px; align-items:end; }
+.farm-map-toolbar .lbl { margin:0 0 4px; }
+.farm-search { display:flex; gap:6px; }
+.farm-search input { min-width:0; flex:1; height:40px; border:1px solid var(--line); border-radius:8px; padding:0 10px; font:inherit; }
+.farm-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:7px; }
+.farm-actions .btn, .farm-search .btn { border:1px solid var(--line); background:#e9eee6; color:var(--green); cursor:pointer; }
+.farm-actions .btn:disabled, .farm-side .btn:disabled { opacity:.45; cursor:not-allowed; }
+.farm-actions .upload-btn { display:inline-flex; align-items:center; cursor:pointer; }
+.farm-map { height: min(68vh, 720px); min-height:460px; }
+.farm-map-status { padding:9px 18px; margin:0; border-top:1px solid var(--line); }
+.farm-side > .btn { width:100%; margin:12px 0; border:0; cursor:pointer; }
+.btn.gold { background:var(--gold); color:#1b1b12; }
+.farm-results { margin-top:14px; }
+.farm-results h3 { margin-top:16px; }
+.farm-score { font:600 30px "IBM Plex Mono",monospace; color:var(--green); margin:10px 0 0; }
+.farm-risk-table td, .farm-results table td { padding:6px 5px; }
+.farm-disclaimer { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); }
+.farm-result-status { font-weight:700; color:#8a4d12; }
+@media (max-width:760px) { .farm-map-toolbar { grid-template-columns:1fr; } .farm-actions { grid-column:1; } .farm-map { min-height:380px; height:58vh; } }
