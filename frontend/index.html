@@ -13,7 +13,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#dashboard" aria-label="Home">
-      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="#c99a3b" stroke-width="2"/><path d="M9 27 C14 18, 22 14, 31 13" fill="none" stroke="#e9e2cf" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="22" cy="20" rx="7" ry="3.2" transform="rotate(-28 22 20)" fill="none" stroke="#e9e2cf" stroke-width="2"/><path d="M17 23 L13 30 M21 22 L19 31 M25 19 L28 26" stroke="#e9e2cf" stroke-width="1.8" stroke-linecap="round"/><circle cx="29" cy="14" r="2" fill="#c99a3b"/></svg>
+      <img class="brand-logo" src="/assets/as-locust-logo.webp" alt="AS LOCUST logo" width="48" height="48">
       <span><b id="system-name">Tana River Desert Locust Risk</b><small>Decision Support System</small></span>
     </a>
     <nav id="nav" aria-label="Main">
@@ -90,7 +90,7 @@
       <div id="national-map" class="map national-map"></div>
       <p class="small national-attribution">
         County boundaries: geoBoundaries Open, Kenya ADM1.
-        Map backgrounds: OpenStreetMap, CARTO and Esri.
+        Map backgrounds: OpenStreetMap and Esri World Imagery.
       </p>
     </div>
 
@@ -214,6 +214,35 @@
       <div id="warn-bar" class="bar" aria-hidden="true"></div>
       <div class="table-wrap"><table id="warn-table"><thead><tr><th>Risk class</th><th>Area (km²)</th><th>Share</th><th>Suggested preparedness action</th></tr></thead><tbody></tbody></table></div>
       <p class="small">These are suggested preparedness actions linked to mapped relative risk. They are not evidence of locust presence or an outbreak. Confirm through ground surveys and official desert locust reporting before any control action.</p>
+
+      <section class="vegetation-guidance card" aria-labelledby="preparedness-title">
+        <h2 id="preparedness-title">Preparedness recommendations</h2>
+        <p class="small">
+          Recommendations combine the selected relative risk class with
+          observed vegetation condition. Confirm field conditions and
+          locust presence through official surveillance before intervention.
+        </p>
+
+        <label class="lbl" for="recommendation-risk">Mapped risk category</label>
+        <select id="recommendation-risk">
+          <option value="5">Very High</option>
+          <option value="4">High</option>
+          <option value="3" selected>Moderate</option>
+          <option value="2">Low</option>
+          <option value="1">Very Low</option>
+        </select>
+
+        <label class="lbl" for="recommendation-vegetation">Observed vegetation condition</label>
+        <select id="recommendation-vegetation">
+          <option value="green">Green vegetation / recent growth</option>
+          <option value="sparse">Sparse or drying vegetation</option>
+          <option value="bare">Bare or very limited vegetation</option>
+        </select>
+
+        <div id="recommendation-result" class="recommendation-result"
+             aria-live="polite"></div>
+      </section>
+
     </div>
     <div class="card side map-card">
       <h2>Where High and Very High risk is mapped</h2>

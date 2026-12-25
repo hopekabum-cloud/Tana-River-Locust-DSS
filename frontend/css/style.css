@@ -436,3 +436,40 @@ footer {
   .research-table { font-size: 0.8rem; }
   .research-table th, .research-table td { padding: 7px; }
 }
+
+
+/* AS LOCUST logo */
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+/* Vegetation-aware preparedness recommendations */
+.vegetation-guidance {
+  margin-top: 18px;
+  padding: 20px;
+}
+.vegetation-guidance select {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin: 7px 0 14px;
+}
+.recommendation-result {
+  margin-top: 14px;
+  padding: 16px;
+  background: #f0f2eb;
+  border: 1px solid #dfe4d9;
+  border-radius: 10px;
+  line-height: 1.65;
+}
+.recommendation-result h3 {
+  margin-top: 0;
+}
+.recommendation-result li {
+  margin: 7px 0;
+}

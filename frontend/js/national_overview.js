@@ -33,11 +33,6 @@ window.initNationalOverview = async function () {
 
     const map = L.map("national-map", { zoomControl: true });
 
-    const light = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-      { maxZoom: 18, attribution: "&copy; OpenStreetMap &copy; CARTO" }
-    );
-
     const osm = L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }
@@ -48,7 +43,7 @@ window.initNationalOverview = async function () {
       { maxZoom: 19, attribution: "Imagery &copy; Esri" }
     );
 
-    light.addTo(map);
+    osm.addTo(map);
 
     let selectedLayer = null;
 
@@ -96,8 +91,7 @@ window.initNationalOverview = async function () {
 
     L.control.layers(
       {
-        "Light map": light,
-        "OpenStreetMap": osm,
+                "OpenStreetMap": osm,
         "Satellite": satellite
       },
       {

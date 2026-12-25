@@ -24,16 +24,27 @@ const bounds = () => [[S.meta.bounds.south, S.meta.bounds.west], [S.meta.bounds.
 // ------------------------------------------------------------------ maps
 function baseLayers() {
   return {
-    "Light": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap &copy; CARTO" }),
-    "OpenStreetMap": L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" }),
-    "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Imagery &copy; Esri" }),
+    "OpenStreetMap": L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }
+    ),
+    "Satellite": L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Imagery &copy; Esri"
+      }
+    )
   };
 }
 
 function makeMap(id, opts = {}) {
   const map = L.map(id, { zoomControl: true });
   const bases = baseLayers();
-  bases.Light.addTo(map);
+  bases.OpenStreetMap.addTo(map);
   const boundary = L.geoJSON(S.boundary, { style: { color: "#111", weight: 2.5, fill: false }, interactive: false });
   const overlay = L.imageOverlay("", bounds(), { opacity: S.opacity, interactive: false });
   map.createPane("boundaryPane").style.zIndex = 450;
@@ -190,6 +201,99 @@ function renderEnvironment() {
 }
 
 // ------------------------------------------------------------------ early warning view
+
+function renderPreparednessRecommendations() {
+  const riskSelect = $("recommendation-risk");
+  const vegetationSelect = $("recommendation-vegetation");
+  const output = $("recommendation-result");
+  if (!riskSelect || !vegetationSelect || !output) return;
+
+  const risk = Number(riskSelect.value);
+  const vegetation = vegetationSelect.value;
+
+  const riskNames = {
+    5: "Very High", 4: "High", 3: "Moderate", 2: "Low", 1: "Very Low"
+  };
+
+  const riskActions = {
+    5: [
+      "Prioritise frequent field surveillance and rapid verification of reports.",
+      "Coordinate local agricultural officers, extension services and community reporting.",
+      "Record locust presence, life stage where identifiable, vegetation condition and location.",
+      "Prepare communication and response arrangements with the relevant plant-health authorities."
+    ],
+    4: [
+      "Increase surveillance frequency in mapped high-suitability areas.",
+      "Inspect vegetation patches and nearby agricultural or grazing areas.",
+      "Share verified observations promptly with county agricultural and plant-health officers.",
+      "Prepare local reporting and response arrangements."
+    ],
+    3: [
+      "Maintain routine field monitoring and review changes in vegetation and rainfall.",
+      "Prioritise follow-up visits where vegetation is increasing or locust reports are received.",
+      "Keep communities informed about how to report suspected locust activity.",
+      "Review the mapped risk when new environmental or field information becomes available."
+    ],
+    2: [
+      "Continue routine monitoring and community awareness.",
+      "Record major changes in vegetation, rainfall and soil moisture.",
+      "Reassess if new locust reports or favourable environmental changes occur."
+    ],
+    1: [
+      "Maintain basic surveillance and reporting channels.",
+      "Record significant changes in rainfall and vegetation.",
+      "Do not interpret a Very Low suitability class as proof that locusts cannot occur."
+    ]
+  };
+
+  const vegetationActions = {
+    green: [
+      "Green vegetation or recent growth can provide food resources; inspect patches and surrounding areas during surveillance.",
+      "Record the extent and condition of vegetation and note any locust activity."
+    ],
+    sparse: [
+      "Inspect remaining green patches and areas where vegetation is drying or changing.",
+      "Repeat observations after rainfall or notable changes in vegetation condition."
+    ],
+    bare: [
+      "Record the absence or scarcity of vegetation; bare ground alone does not confirm locust presence.",
+      "Continue targeted checks if mapped suitability is high or new field reports are received."
+    ]
+  };
+
+  output.replaceChildren();
+
+  const heading = document.createElement("h3");
+  heading.textContent = riskNames[risk] + " risk with " +
+    (vegetation === "green" ? "green vegetation" :
+     vegetation === "sparse" ? "sparse or drying vegetation" :
+     "bare or very limited vegetation");
+  output.appendChild(heading);
+
+  const intro = document.createElement("p");
+  intro.textContent =
+    "Use this category to prioritise surveillance and preparedness. " +
+    "The mapped class represents relative environmental suitability, " +
+    "not confirmed locust presence or an outbreak probability.";
+  output.appendChild(intro);
+
+  const list = document.createElement("ul");
+  [...riskActions[risk], ...vegetationActions[vegetation]].forEach(action => {
+    const item = document.createElement("li");
+    item.textContent = action;
+    list.appendChild(item);
+  });
+  output.appendChild(list);
+
+  const caution = document.createElement("p");
+  caution.className = "small";
+  caution.textContent =
+    "Any control operation must be based on verified field observations " +
+    "and the advice of authorised plant-health authorities. This tool " +
+    "does not prescribe pesticide use or confirm an infestation.";
+  output.appendChild(caution);
+}
+
 function renderWarning() {
   const st = yearStats();
   const hv = st.classes.filter((c) => c.code >= 4);
@@ -208,6 +312,7 @@ function renderWarning() {
     body.append(el("tr", {}, el("td", { style: { fontWeight: "600" } }, el("span", { className: "sw", style: { background: c.colour } }), c.name),
       el("td", { className: "num" }, fmt(c.area_km2, 0)), el("td", { className: "num" }, `${fmt(c.percent)}%`), el("td", {}, g)));
   });
+  renderPreparednessRecommendations();
   if (!S.maps["warn-map"]) makeMap("warn-map", { click: true });
   updateRiskOverlay("warn-map", "high_very_high");
   riskLegend("warn-map-legend", true);
@@ -464,6 +569,10 @@ async function init() {
     env.variables.forEach((v) => { (groups[v.group] = groups[v.group] || []).push(v); });
     Object.entries(groups).forEach(([g, vs]) => envSel.append(el("optgroup", { label: g }, vs.map((v) => el("option", { value: v.key }, v.label)))));
     envSel.addEventListener("change", () => { S.envKey = envSel.value; renderEnvironment(); });
+    ["recommendation-risk", "recommendation-vegetation"].forEach((id) => {
+      const control = $(id);
+      if (control) control.addEventListener("change", renderPreparednessRecommendations);
+    });
     window.addEventListener("hashchange", showView);
     showView();
   } catch (e) {
