@@ -13,12 +13,14 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#dashboard" aria-label="Home">
-      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="#c99a3b" stroke-width="2"/><path d="M9 27 C14 18, 22 14, 31 13" fill="none" stroke="#e9e2cf" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="22" cy="20" rx="7" ry="3.2" transform="rotate(-28 22 20)" fill="none" stroke="#e9e2cf" stroke-width="2"/><path d="M17 23 L13 30 M21 22 L19 31 M25 19 L28 26" stroke="#e9e2cf" stroke-width="1.8" stroke-linecap="round"/><circle cx="29" cy="14" r="2" fill="#c99a3b"/></svg>
+      <img class="brand-logo" src="/assets/as-locust-logo.webp" alt="AS LOCUST logo" width="48" height="48">
       <span><b id="system-name">Tana River Desert Locust Risk</b><small>Decision Support System</small></span>
     </a>
     <nav id="nav" aria-label="Main">
       <a href="#dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#national" data-view="national">Kenya Overview</a>
       <a href="#map" data-view="map">Historical Risk Maps</a>
+      <a href="#farm" data-view="farm">Farm Assessment</a>
       <a href="#environment" data-view="environment">Environmental Factors</a>
       <a href="#warning" data-view="warning">Early Warning</a>
       <a href="#climate" data-view="climate">Climate Projections</a>
@@ -70,6 +72,59 @@
   </div>
 </section>
 
+
+<!-- NATIONAL KENYA OVERVIEW ----------------------------------------------->
+<section id="view-national" class="view" hidden>
+  <div class="card national-intro">
+    <p class="eyebrow">National administrative overview</p>
+    <h2>Explore Kenya's 47 counties</h2>
+    <p class="lead">
+      Select a county to explore its geographic location. County boundaries
+      provide national geographic context; they do not represent locust-risk
+      predictions.
+    </p>
+  </div>
+
+  <div class="row national-layout">
+    <div class="card map-card grow">
+      <div id="national-map" class="map national-map"></div>
+      <p class="small national-attribution">
+        County boundaries: geoBoundaries Open, Kenya ADM1.
+        Map backgrounds: OpenStreetMap and Esri World Imagery.
+      </p>
+    </div>
+
+    <aside class="card side national-side">
+      <h2>County explorer</h2>
+      <label class="lbl" for="national-county">Choose a county</label>
+      <select id="national-county">
+        <option value="">Select a county…</option>
+      </select>
+
+      <div class="national-stat">
+        <span class="national-number">47</span>
+        <span>county boundaries loaded</span>
+      </div>
+
+      <div id="national-county-info" class="national-info">
+        <h3>Kenya</h3>
+        <p>Select a county on the map or from the list.</p>
+      </div>
+
+      <div class="coverage-panel">
+        <h3>Research data coverage</h3>
+        <p><b>Available:</b> Existing Lower Tana research layers, 2018–2024.</p>
+        <p><b>Not yet available:</b> Validated national locust-risk maps for all 47 counties.</p>
+        <p class="small">
+          The highlighted Lower Tana study boundary identifies the area
+          covered by the existing research. It does not imply that the
+          whole of Tana River County or any other county is fully covered.
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <!-- RISK MAP --------------------------------------------------------------->
 <section id="view-map" class="view" hidden>
   <div class="row">
@@ -102,6 +157,35 @@
   </div>
 </section>
 
+
+<!-- FARM ASSESSMENT -------------------------------------------------------->
+<section id="view-farm" class="view" hidden>
+  <div class="farm-intro card">
+    <div><p class="eyebrow">Interactive area assessment</p><h2>Draw your farm or area on the map</h2>
+    <p class="lead">Choose a county or search for a place, switch between OpenStreetMap and satellite imagery, then draw your farm boundary. You can also upload a GeoJSON or KML boundary.</p></div>
+    <p class="small"><b>Coverage notice:</b> the current research risk rasters cover Lower Tana only (2018–2024). Areas elsewhere in Kenya can be drawn and viewed, but this version will not invent a risk result outside the supported study area.</p>
+  </div>
+  <div class="row">
+    <div class="card map-card grow">
+      <div class="farm-map-toolbar">
+        <label class="lbl" for="farm-county">Zoom to county</label><select id="farm-county"><option value="">Select a county…</option></select>
+        <label class="lbl" for="farm-search">Search a town, ward or place</label><div class="farm-search"><input id="farm-search" type="search" placeholder="e.g. Eldoret, Lodwar, Hola"><button type="button" class="btn" id="farm-search-btn">Find</button></div>
+        <div class="farm-actions"><button type="button" class="btn" id="farm-draw">Start drawing</button><button type="button" class="btn" id="farm-finish" disabled>Finish boundary</button><button type="button" class="btn" id="farm-undo" disabled>Undo point</button><button type="button" class="btn" id="farm-clear">Clear</button>
+        <label class="btn upload-btn" for="farm-upload">Upload boundary</label><input id="farm-upload" type="file" accept=".geojson,.json,.kml,application/geo+json,application/json,application/vnd.google-earth.kml+xml" hidden></div>
+      </div>
+      <div id="farm-map" class="map farm-map"></div>
+      <p id="farm-map-status" class="small farm-map-status" aria-live="polite">Select a county or search for a location, then start drawing. Click the map to add boundary points.</p>
+    </div>
+    <aside class="card side farm-side">
+      <h2>Assessment settings</h2>
+      <label class="lbl" for="farm-year">Historical risk year</label><select id="farm-year"></select>
+      <p class="small">The current raster assessment uses the selected historical year. Future CMIP6 products are period-based exploratory projections and are not yet available as annual farm-level surfaces.</p>
+      <button type="button" class="btn gold" id="farm-assess" disabled>Assess selected area</button>
+      <div id="farm-results" class="farm-results" aria-live="polite"><p class="small">Draw or upload a polygon to begin.</p></div>
+    </aside>
+  </div>
+</section>
+
 <!-- ENVIRONMENT ------------------------------------------------------------>
 <section id="view-environment" class="view" hidden>
   <div class="row">
@@ -130,6 +214,35 @@
       <div id="warn-bar" class="bar" aria-hidden="true"></div>
       <div class="table-wrap"><table id="warn-table"><thead><tr><th>Risk class</th><th>Area (km²)</th><th>Share</th><th>Suggested preparedness action</th></tr></thead><tbody></tbody></table></div>
       <p class="small">These are suggested preparedness actions linked to mapped relative risk. They are not evidence of locust presence or an outbreak. Confirm through ground surveys and official desert locust reporting before any control action.</p>
+
+      <section class="vegetation-guidance card" aria-labelledby="preparedness-title">
+        <h2 id="preparedness-title">Preparedness recommendations</h2>
+        <p class="small">
+          Recommendations combine the selected relative risk class with
+          observed vegetation condition. Confirm field conditions and
+          locust presence through official surveillance before intervention.
+        </p>
+
+        <label class="lbl" for="recommendation-risk">Mapped risk category</label>
+        <select id="recommendation-risk">
+          <option value="5">Very High</option>
+          <option value="4">High</option>
+          <option value="3" selected>Moderate</option>
+          <option value="2">Low</option>
+          <option value="1">Very Low</option>
+        </select>
+
+        <label class="lbl" for="recommendation-vegetation">Observed vegetation condition</label>
+        <select id="recommendation-vegetation">
+          <option value="green">Green vegetation / recent growth</option>
+          <option value="sparse">Sparse or drying vegetation</option>
+          <option value="bare">Bare or very limited vegetation</option>
+        </select>
+
+        <div id="recommendation-result" class="recommendation-result"
+             aria-live="polite"></div>
+      </section>
+
     </div>
     <div class="card side map-card">
       <h2>Where High and Very High risk is mapped</h2>
@@ -248,6 +361,9 @@
 
 <script src="/vendor/leaflet/leaflet.js"></script>
 <script src="/vendor/chart.umd.min.js"></script>
+<script src="/js/farm_assessment.js"></script>
+<script src="/js/national_overview.js"></script>
+<script src="/js/model_climate_details.js"></script>
 <script src="/js/app.js"></script>
 </body>
 </html>
