@@ -1,0 +1,6 @@
+fold,training_samples_after_buffer,training_presences,training_backgrounds,test_samples,test_presences,test_backgrounds,buffer_excluded,valid_fold
+1,578,29,549,142,8,134,0,True
+2,574,29,545,146,8,138,0,True
+3,589,27,562,131,10,121,0,True
+4,568,34,534,152,3,149,0,True
+5,571,29,542,149,8,141,0,True

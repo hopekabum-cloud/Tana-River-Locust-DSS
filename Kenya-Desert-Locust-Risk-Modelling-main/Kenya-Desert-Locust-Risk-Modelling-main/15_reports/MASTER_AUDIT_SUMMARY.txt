@@ -1,0 +1,54 @@
+KENYA LOCUST RISK MODEL: MASTER AUDIT
+=================================================================
+Run time: 2026-12-29T11:55:17.664450
+
+NEW WORKSPACE
+/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040
+
+EXISTING PROJECTS
+Lower Tana modelling project exists: True
+Existing DSS project exists: True
+
+DATA INVENTORY
+CSV files discovered: 81
+Primary CSV files: 55
+Raster files inspected: 186
+Candidate predictor rasters: 104
+
+OCCURRENCE MATCH REPORT
+{
+  "unique_original_coordinates": 468,
+  "unique_model_presence_coordinates": 364,
+  "matching_coordinates": 364,
+  "model_presence_not_in_original": 0
+}
+
+LOWER TANA SPATIAL REPORT
+{
+  "boundary_file": "/content/drive/MyDrive/LOWER_TANA_LOCUST_DSS/data/boundaries/lower_tana_basin.geojson",
+  "presence_count": 364,
+  "inside_lower_tana": 0,
+  "outside_lower_tana": 364,
+  "boundary_bounds": [
+    38.425064912701224,
+    -3.069538002756104,
+    40.751779216436496,
+    0.324756290715819
+  ]
+}
+
+FUTURE PROJECTIONS
+Years: 2025-2040
+Separate annual map folders created: 16
+NASA climate data acquired: NO
+Future maps generated: NO
+
+SCIENTIFIC SAFEGUARDS
+- No unverified occurrence data automatically approved.
+- No missing climate values fabricated.
+- No Lower Tana raster represented as Kenya-wide.
+- No old multi-year projection files reused.
+- No model trained before input validation.
+
+NEXT STAGE
+Resolve data provenance and coverage, then acquire and harmonize the nationwide historical and future predictor datasets.

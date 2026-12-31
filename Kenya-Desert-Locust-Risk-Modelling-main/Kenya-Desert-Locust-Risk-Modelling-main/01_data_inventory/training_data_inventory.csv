@@ -1,0 +1,9 @@
+dataset,path,rows,columns,longitude_column,latitude_column,valid_coordinate_pairs,longitude_min,longitude_max,latitude_min,latitude_max,inside_approx_kenya
+all_occurrences,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/02_occurrence/occurrence_cleaned_all_records.csv,646,14,lon,lat,646.0,34.41055556,36.4375,0.975,4.1625,646.0
+modelling_presences,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/02_occurrence/occurrence_modelling_presences.csv,364,14,lon,lat,364.0,34.41055556,36.4375,0.975,4.1625,364.0
+occurrence_qc,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/02_occurrence/occurrence_qc_steps.csv,7,5,,,,,,,,
+background_accessible,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/03_background_points/background_points_accessible_200km.csv,4732,7,lon,lat,4732.0,34.0264771188259,38.50403472231798,-0.5810059137177124,5.4275638446200745,4732.0
+background_kenya,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/03_background_points/background_points_kenya_wide.csv,4732,7,lon,lat,4732.0,33.909658563557066,41.64046997690678,-4.543707739221178,5.472642296898347,4732.0
+modelling_dataset,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/04_modelling_dataset/modelling_dataset_valid_samples.csv,9474,21,lon,lat,9474.0,33.97819188256051,41.64046997690678,-4.543707739221178,4.61977359971044,9474.0
+training_dataset,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/04_training_obj1/training_points_all_objective1_2020.csv,9474,33,lon,lat,9474.0,33.97819188256051,41.64046997690678,-4.543707739221178,4.61977359971044,9474.0
+climate_points,/content/drive/MyDrive/Lower_Tana_Locust_Obj2_Rebuild/17_climate_model/climate_predictors_points_1995_2014.csv,9474,29,lon,lat,9474.0,33.97819188256051,41.64046997690678,-4.543707739221178,4.61977359971044,9474.0

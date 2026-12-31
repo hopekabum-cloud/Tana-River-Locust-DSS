@@ -1,0 +1,135 @@
+{
+    "stage": "12A",
+    "status": "PASSED",
+    "years_verified": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+    ],
+    "predictors": [
+        "Rainfall_mm",
+        "Temperature_C",
+        "WindSpeed_ms"
+    ],
+    "rainfall_source": "CHIRPS V3",
+    "temperature_source": "ERA5-Land",
+    "wind_source": "ERA5-Land",
+    "annual_results": [
+        {
+            "year": 2018,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2019,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2020,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2021,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2022,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2023,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        },
+        {
+            "year": 2024,
+            "dimensions": [
+                33,
+                41
+            ],
+            "rainfall_valid_pixels": 1283,
+            "temperature_valid_pixels": 751,
+            "wind_valid_pixels": 751,
+            "rainfall_max_abs_difference": 0.0,
+            "temperature_max_abs_difference": 0.0,
+            "wind_max_abs_difference": 0.0,
+            "rainfall_source": "CHIRPS V3",
+            "temperature_source": "ERA5-Land",
+            "wind_source": "ERA5-Land"
+        }
+    ]
+}

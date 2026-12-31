@@ -1,0 +1,38 @@
+{
+    "stage": "Stage 7B",
+    "training_samples": 778,
+    "presence_cells": 37,
+    "background_cells": 741,
+    "raster_band_statistics": {
+        "1": {
+            "minimum": 190.4688720703125,
+            "median": 693.0170288085938,
+            "mean": 985.4760131835938,
+            "maximum": 13526.3115234375
+        },
+        "2": {
+            "minimum": 11.36574649810791,
+            "median": 26.290285110473633,
+            "mean": 24.840864181518555,
+            "maximum": 30.089977264404297
+        },
+        "3": {
+            "minimum": 0.14793948829174042,
+            "median": 2.574256420135498,
+            "mean": 2.505409002304077,
+            "maximum": 5.653078079223633
+        }
+    },
+    "rainfall_csv_raster_max_difference": 2.2737367544323206e-13,
+    "rainfall_threshold_counts": {
+        "2000": 73,
+        "3000": 23,
+        "5000": 8,
+        "8000": 2,
+        "10000": 2
+    },
+    "rainfall_maximum": 13526.3115234375,
+    "rainfall_median": 685.0982360839844,
+    "rainfall_mean": 974.5702350096715,
+    "finite_rainfall_raster_pixels": 1
+}

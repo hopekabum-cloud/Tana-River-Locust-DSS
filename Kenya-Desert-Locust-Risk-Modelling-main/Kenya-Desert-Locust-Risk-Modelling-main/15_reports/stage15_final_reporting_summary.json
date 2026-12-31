@@ -1,0 +1,102 @@
+{
+  "stage": "Stage 15: Reports, Charts and Scenario Interpretation",
+  "generated_utc": "2026-12-29T20:12:41.381162+00:00",
+  "project_directory": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040",
+  "report_directory": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports",
+  "raster_inventory": {
+    "historical_files_found": 36,
+    "future_files_found": 160,
+    "total_files_found": 196,
+    "continuous_score_files_found": 118
+  },
+  "historical_coverage": {
+    "expected_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "years_with_continuous_score_maps": 7,
+    "missing_years": []
+  },
+  "ssp245_coverage": {
+    "expected_years": [
+      2025,
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+    ],
+    "years_with_continuous_score_maps": 16,
+    "missing_years": []
+  },
+  "ssp585_coverage": {
+    "expected_years": [
+      2025,
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035,
+      2036,
+      2037,
+      2038,
+      2039,
+      2040
+    ],
+    "years_with_continuous_score_maps": 16,
+    "missing_years": []
+  },
+  "scenario_comparison": {
+    "matched_comparisons": 48,
+    "interpretation": [
+      "Random Forest: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0048 score units.",
+      "XGBoost: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0074 score units.",
+      "Ensemble: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0061 score units."
+    ]
+  },
+  "farm_assessments": {
+    "assessment_records_found": 0
+  },
+  "charts_generated": [
+    "chart_historical_annual_mean_scores.png",
+    "chart_future_scenario_comparison_ensemble.png",
+    "chart_future_scenario_comparison_random_forest.png",
+    "chart_future_scenario_comparison_xgboost.png"
+  ],
+  "outputs": {
+    "raster_inventory": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_raster_inventory.csv",
+    "annual_risk_statistics": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_annual_risk_statistics.csv",
+    "annual_coverage_audit": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_annual_coverage_audit.csv",
+    "scenario_comparison": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_ssp245_vs_ssp585_comparison.csv",
+    "farm_assessment_summary": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_farm_assessment_summary.csv"
+  },
+  "important_limitations": [
+    "Risk scores represent relative environmental suitability, not calibrated outbreak probabilities.",
+    "Background points are not confirmed absences.",
+    "The model has a limited number of unique positive climate-grid cells.",
+    "Future precipitation projections have not been bias-adjusted by this reporting stage.",
+    "Future vegetation predictors are not available in the current projection stack.",
+    "Farm assessments inherit the spatial resolution of their source risk raster.",
+    "Scenario comparisons describe model score differences and do not establish that outbreaks will occur."
+  ]
+}

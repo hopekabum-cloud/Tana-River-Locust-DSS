@@ -1,0 +1,18 @@
+component,required_action,status
+Locust occurrence records,"Verify source, dates, coordinates and species",PENDING
+Background samples,Verify sampling design and accessible area,PENDING
+Historical climate,Acquire/harmonize historical observations or reanalysis,PENDING
+Future climate,Acquire NASA NEX-GDDP-CMIP6 daily climate data,PENDING
+Climate scenarios,Select and document SSP pathway or pathways,PENDING
+Climate models,Select and document climate model ensemble,PENDING
+Elevation,Acquire Kenya-wide consistent terrain data,PENDING
+Slope,Derive consistently from Kenya-wide elevation,PENDING
+Soil properties,Acquire Kenya-wide soil property data,PENDING
+Historical vegetation,Acquire consistent historical NDVI/EVI/SAVI,PENDING
+Future vegetation,Define a defensible future vegetation treatment,PENDING
+Land cover,Acquire and assess compatible land-cover data,PENDING
+Training grid,Choose common spatial resolution and grid,PENDING
+Predictor selection,"Assess relevance, collinearity and future availability",PENDING
+Model validation,Use spatially independent validation,PENDING
+Annual projections,Generate one map for every year 2025-2040,PENDING
+Farm assessment,Support polygon drawing and boundary uploads,PENDING

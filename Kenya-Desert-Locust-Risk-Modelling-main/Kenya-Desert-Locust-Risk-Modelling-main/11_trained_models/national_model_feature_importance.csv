@@ -1,0 +1,4 @@
+Predictor,Random_Forest_Importance,XGBoost_Importance,RF_Rank,XGB_Rank
+Rainfall_mm,0.29990559698322006,0.3407061,2.0,2.0
+Temperature_C,0.24031737015388369,0.25525838,3.0,3.0
+WindSpeed_ms,0.4597770328628963,0.40403545,1.0,1.0

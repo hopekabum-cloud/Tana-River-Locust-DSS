@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/hopekabum-cloud/Kenya-Desert-Locust-Risk-Modelling",
+  "visibility": "private",
+  "files_prepared": 63,
+  "package_size_mb": 1.54,
+  "stage16_qa": {
+    "status": "INCOMPLETE - FAILURES FOUND",
+    "passed": 273,
+    "failed": 2,
+    "warnings": 1
+  },
+  "publication_time_utc": "2026-12-29T20:35:07.728548+00:00"
+}

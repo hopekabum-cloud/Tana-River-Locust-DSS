@@ -1,0 +1,15 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+xgboost
+rasterio
+geopandas
+shapely
+pyproj
+earthengine-api
+geemap
+joblib
+jupyter
+Flask
+gunicorn

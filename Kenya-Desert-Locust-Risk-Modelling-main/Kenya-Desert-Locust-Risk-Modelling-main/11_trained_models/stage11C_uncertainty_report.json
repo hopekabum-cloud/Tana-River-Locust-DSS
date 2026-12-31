@@ -1,0 +1,16 @@
+{
+    "number_of_oof_samples": 720,
+    "models_compared": [
+        "RF_risk_score",
+        "XGB_risk_score",
+        "Ensemble_risk_score"
+    ],
+    "rf_xgb_mean_absolute_disagreement": 0.03635984143166115,
+    "rf_xgb_median_absolute_disagreement": 0.0076728358705314,
+    "rf_xgb_90th_percentile_disagreement": 0.0996882577065373,
+    "rf_xgb_maximum_disagreement": 0.6830909304104154,
+    "mean_prediction_standard_deviation": 0.014843843106012805,
+    "high_agreement_samples": 657,
+    "moderate_agreement_samples": 54,
+    "low_agreement_samples": 9
+}

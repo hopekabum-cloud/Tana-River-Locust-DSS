@@ -1,0 +1,88 @@
+{
+  "project": "Kenya-Wide Desert Locust Risk Modelling 2025-2040",
+  "generated_utc": "2026-12-29T20:19:40.500831+00:00",
+  "project_directory": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040",
+  "final_status": "INCOMPLETE - FAILURES FOUND",
+  "qa_counts": {
+    "passed": 273,
+    "failed": 2,
+    "warnings": 1,
+    "total_checks": 276
+  },
+  "models": {
+    "Random Forest": {
+      "status": "VERIFIED",
+      "model_class": "RandomForestClassifier"
+    },
+    "XGBoost": {
+      "status": "VERIFIED",
+      "model_class": "XGBClassifier"
+    },
+    "Ensemble": {
+      "status": "VERIFIED",
+      "ensemble_method": "arithmetic_mean",
+      "features": [
+        "Rainfall_mm",
+        "Temperature_C",
+        "WindSpeed_ms"
+      ],
+      "training_year": 2020,
+      "historical_rainfall_source": "CHIRPS"
+    }
+  },
+  "training_summary": {
+    "rows": 720,
+    "columns": 13,
+    "label_counts": {
+      "0": 683,
+      "1": 37
+    },
+    "duplicate_rows": 0
+  },
+  "annual_map_coverage": {
+    "historical_2018_2024_complete": true,
+    "ssp245_2025_2040_complete": true,
+    "ssp585_2025_2040_complete": true,
+    "historical_years_found": 7,
+    "ssp245_years_found": 16,
+    "ssp585_years_found": 16
+  },
+  "raster_audit": {
+    "historical_rasters_found": 36,
+    "future_rasters_found": 160,
+    "raster_files_audited": 196,
+    "raster_files_with_read_errors": 0
+  },
+  "predictor_audit": {
+    "predictor_rasters_found": 39
+  },
+  "farm_assessment": {
+    "valid_assessments_found": 0
+  },
+  "reporting": {
+    "expected_reports": 7,
+    "reports_found": 7
+  },
+  "project_inventory": {
+    "files_found": 378,
+    "total_size_MB": 20.235
+  },
+  "important_scientific_limitations": [
+    "Presence-background model outputs are relative environmental suitability scores, not calibrated outbreak probabilities.",
+    "Background points are not confirmed absences.",
+    "The model's positive sample support is limited by 37 unique positive climate-grid cells.",
+    "Spatial validation performance should be interpreted with the limited number of positive cells in mind.",
+    "Future precipitation projections have not been bias-adjusted by Stage 14, Stage 15 or Stage 16.",
+    "Future vegetation predictors are not included in the current future climate predictor stacks.",
+    "Farm assessments inherit the approximately 0.25-degree climate grid resolution.",
+    "The presence of annual maps does not establish actual locust outbreak occurrence in each mapped year."
+  ],
+  "audit_files": {
+    "quality_assurance_checks": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_quality_assurance_checks.csv",
+    "annual_map_coverage": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_annual_map_coverage.csv",
+    "raster_integrity": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_raster_integrity_audit.csv",
+    "farm_assessment_audit": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_farm_assessment_audit.csv",
+    "predictor_stack_audit": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_predictor_stack_audit.csv",
+    "project_manifest": "/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs/stage16_project_manifest.csv"
+  }
+}

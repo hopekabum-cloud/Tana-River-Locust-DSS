@@ -1,0 +1,277 @@
+category,item,status,details
+Project structure,00_project_admin,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/00_project_admin
+Project structure,01_data_inventory,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/01_data_inventory
+Project structure,02_occurrence_data,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/02_occurrence_data
+Project structure,03_background_data,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/03_background_data
+Project structure,04_historical_climate,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/04_historical_climate
+Project structure,05_future_climate_NASA,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/05_future_climate_NASA
+Project structure,06_static_predictors,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/06_static_predictors
+Project structure,07_vegetation_predictors,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/07_vegetation_predictors
+Project structure,08_processed_predictors,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/08_processed_predictors
+Project structure,09_training_data,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/09_training_data
+Project structure,10_model_validation,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/10_model_validation
+Project structure,11_trained_models,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/11_trained_models
+Project structure,12_historical_risk_maps,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/12_historical_risk_maps
+Project structure,13_future_annual_maps,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/13_future_annual_maps
+Project structure,14_farm_assessment,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/14_farm_assessment
+Project structure,15_reports,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports
+Project structure,16_logs,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/16_logs
+Model packages,Random Forest,PASS,Model package loaded and required interface verified
+Model packages,XGBoost,PASS,Model package loaded and required interface verified
+Model packages,Ensemble,PASS,Model package loaded and required interface verified
+Training data,national_training_dataset_2020.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/09_training_data/national_training_dataset_2020.csv
+Training data,national_training_dataset_2020_final.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/09_training_data/national_training_dataset_2020_final.csv
+Validation outputs,spatial_out_of_fold_predictions.csv,FAIL,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/10_model_validation/spatial_out_of_fold_predictions.csv
+Validation outputs,spatial_fold_model_metrics.csv,FAIL,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/10_model_validation/spatial_fold_model_metrics.csv
+Validation outputs,national_model_feature_importance.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/11_trained_models/national_model_feature_importance.csv
+Validation outputs,national_model_evaluation_report.json,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/11_trained_models/national_model_evaluation_report.json
+Training data integrity,Final training dataset readable,PASS,"{'rows': 720, 'columns': 13, 'label_counts': {0: 683, 1: 37}, 'duplicate_rows': 0}"
+Annual map coverage,2018_Historical,PASS,Continuous maps found: 4; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2019_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2020_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2021_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2022_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2023_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2024_Historical,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2025_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2026_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2027_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2028_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2029_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2030_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2031_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2032_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2033_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2034_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2035_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2036_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2037_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2038_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2039_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2040_ssp245,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2025_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2026_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2027_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2028_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2029_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2030_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2031_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2032_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2033_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2034_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2035_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2036_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2037_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2038_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2039_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Annual map coverage,2040_ssp585,PASS,Continuous maps found: 3; models: Ensemble; Random Forest; XGBoost
+Raster integrity,kenya_rf_relative_risk_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2019.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2019.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2020.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2020.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2021.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2021.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2022.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2022.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2023.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2023.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2024.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2024.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2018.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2019.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2019.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2019.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2020.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2020.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2020.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2021.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2021.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2021.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2022.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2022.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2022.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2023.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2023.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2023.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2024.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2024.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2024.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2025.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2026.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2027.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2028.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2029.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2030.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2031.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2032.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2033.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2034.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2035.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2036.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2037.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2038.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2039.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_rf_risk_classes_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_xgboost_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_ensemble_relative_risk_2040.tif,PASS,Raster readable; CRS and valid values present
+Raster integrity,kenya_model_disagreement_2040.tif,PASS,Raster readable; CRS and valid values present
+Uncertainty products,Historical disagreement maps,PASS,Found 7 files
+Uncertainty products,Future disagreement maps,PASS,Found 32 files
+Farm assessment,Stage 14 assessment records,WARNING,Valid farm assessments: 0
+Stage 15 reports,stage15_raster_inventory.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_raster_inventory.csv
+Stage 15 reports,stage15_annual_risk_statistics.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_annual_risk_statistics.csv
+Stage 15 reports,stage15_annual_coverage_audit.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_annual_coverage_audit.csv
+Stage 15 reports,stage15_ssp245_vs_ssp585_comparison.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_ssp245_vs_ssp585_comparison.csv
+Stage 15 reports,stage15_farm_assessment_summary.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_farm_assessment_summary.csv
+Stage 15 reports,stage15_final_reporting_summary.json,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_final_reporting_summary.json
+Stage 15 reports,stage15_project_reporting_summary.txt,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/15_reports/stage15_project_reporting_summary.txt
+Source data,kenya_national_boundary.geojson,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/01_data_inventory/kenya_national_boundary.geojson
+Source data,kenya_county_boundaries.geojson,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/01_data_inventory/kenya_county_boundaries.geojson
+Source data,occurrence_modelling_presences_kenya_location_audit.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/02_occurrence_data/occurrence_modelling_presences_kenya_location_audit.csv
+Source data,national_training_dataset_2020_final.csv,PASS,/content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/09_training_data/national_training_dataset_2020_final.csv

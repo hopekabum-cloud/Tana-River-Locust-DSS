@@ -1,0 +1,45 @@
+KENYA-WIDE DESERT LOCUST RISK MODELLING PROJECT
+STAGE 15: REPORTS AND SCENARIO INTERPRETATION
+===========================================================================
+
+Generated: 2026-12-29T20:12:41.381162+00:00
+
+1. RASTER INVENTORY
+---------------------------------------------------------------------------
+Historical rasters: 36
+Future rasters: 160
+Continuous score files: 118
+
+2. ANNUAL COVERAGE
+---------------------------------------------------------------------------
+Historical years with maps: 7/7
+SSP245 years with maps: 16/16
+SSP585 years with maps: 16/16
+
+Missing historical years: []
+Missing SSP245 years: []
+Missing SSP585 years: []
+
+3. SCENARIO INTERPRETATION
+---------------------------------------------------------------------------
+Random Forest: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0048 score units.
+XGBoost: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0074 score units.
+Ensemble: the average SSP585 mean score was higher than SSP245 across the matched years by 0.0061 score units.
+
+4. FARM ASSESSMENTS
+---------------------------------------------------------------------------
+Farm assessment records found: 0
+
+5. LIMITATIONS
+---------------------------------------------------------------------------
+- Risk scores represent relative environmental suitability, not calibrated outbreak probabilities.
+- Background points are not confirmed absences.
+- The model has a limited number of unique positive climate-grid cells.
+- Future precipitation projections have not been bias-adjusted by this reporting stage.
+- Future vegetation predictors are not available in the current projection stack.
+- Farm assessments inherit the spatial resolution of their source risk raster.
+- Scenario comparisons describe model score differences and do not establish that outbreaks will occur.
+
+6. INTERPRETATION GUIDANCE
+---------------------------------------------------------------------------
+The maps represent relative environmental risk or suitability. They should be used to support surveillance and preparedness planning, not as confirmed outbreak predictions.

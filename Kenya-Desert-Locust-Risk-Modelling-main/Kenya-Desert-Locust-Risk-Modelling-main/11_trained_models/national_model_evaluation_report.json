@@ -1,0 +1,71 @@
+{
+    "training_year": 2020,
+    "training_samples": 720,
+    "training_presences": 37,
+    "training_backgrounds": 683,
+    "predictors": [
+        "Rainfall_mm",
+        "Temperature_C",
+        "WindSpeed_ms"
+    ],
+    "spatial_validation": true,
+    "buffer_km": 25,
+    "spatial_block_degrees": 0.5,
+    "out_of_fold_samples": 720,
+    "out_of_fold_prevalence": 0.05138888888888889,
+    "metrics": {
+        "Random_Forest": {
+            "ROC_AUC": 0.9138538245419652,
+            "Average_Precision": 0.4077624683324492,
+            "Precision_at_0.5": 0.46875,
+            "Recall_at_0.5": 0.40540540540540543,
+            "F1_at_0.5": 0.43478260869565216,
+            "Balanced_Accuracy_at_0.5": 0.6902576075343279,
+            "Brier_Score": 0.03742836633043519
+        },
+        "XGBoost": {
+            "ROC_AUC": 0.8985991848363737,
+            "Average_Precision": 0.383090143547481,
+            "Precision_at_0.5": 0.41304347826086957,
+            "Recall_at_0.5": 0.5135135135135135,
+            "F1_at_0.5": 0.4578313253012048,
+            "Balanced_Accuracy_at_0.5": 0.7369910173716909,
+            "Brier_Score": 0.051843233079053995
+        },
+        "Ensemble": {
+            "ROC_AUC": 0.9084523762415417,
+            "Average_Precision": 0.38483422901776443,
+            "Precision_at_0.5": 0.4358974358974359,
+            "Recall_at_0.5": 0.4594594594594595,
+            "F1_at_0.5": 0.4473684210526316,
+            "Balanced_Accuracy_at_0.5": 0.7136243124530094,
+            "Brier_Score": 0.04267927905319497
+        }
+    },
+    "ensemble_method": "arithmetic_mean",
+    "ensemble_f1_threshold": 0.22696745995443413,
+    "feature_importance": [
+        {
+            "Predictor": "Rainfall_mm",
+            "Random_Forest_Importance": 0.29990559698322006,
+            "XGBoost_Importance": 0.34070611000061035,
+            "RF_Rank": 2.0,
+            "XGB_Rank": 2.0
+        },
+        {
+            "Predictor": "Temperature_C",
+            "Random_Forest_Importance": 0.24031737015388369,
+            "XGBoost_Importance": 0.25525838136672974,
+            "RF_Rank": 3.0,
+            "XGB_Rank": 3.0
+        },
+        {
+            "Predictor": "WindSpeed_ms",
+            "Random_Forest_Importance": 0.4597770328628963,
+            "XGBoost_Importance": 0.40403544902801514,
+            "RF_Rank": 1.0,
+            "XGB_Rank": 1.0
+        }
+    ],
+    "interpretation": "Scores represent relative environmental risk ranking, not calibrated locust outbreak probabilities or confirmed outbreak forecasts."
+}

@@ -1,0 +1,42 @@
+KENYA-WIDE DESERT LOCUST RISK MODELLING PROJECT
+STAGE 16: FINAL QUALITY ASSURANCE REPORT
+================================================================================
+
+Generated: 2026-12-29T20:19:40.500831+00:00
+Final status: INCOMPLETE - FAILURES FOUND
+
+QUALITY ASSURANCE COUNTS
+--------------------------------------------------------------------------------
+Passed: 273
+Failed: 2
+Warnings: 1
+Total: 276
+
+MODEL STATUS
+--------------------------------------------------------------------------------
+Random Forest: VERIFIED
+XGBoost: VERIFIED
+Ensemble: VERIFIED
+
+ANNUAL MAP COVERAGE
+--------------------------------------------------------------------------------
+Historical: True
+SSP245: True
+SSP585: True
+
+SCIENTIFIC LIMITATIONS
+--------------------------------------------------------------------------------
+- Presence-background model outputs are relative environmental suitability scores, not calibrated outbreak probabilities.
+- Background points are not confirmed absences.
+- The model's positive sample support is limited by 37 unique positive climate-grid cells.
+- Spatial validation performance should be interpreted with the limited number of positive cells in mind.
+- Future precipitation projections have not been bias-adjusted by Stage 14, Stage 15 or Stage 16.
+- Future vegetation predictors are not included in the current future climate predictor stacks.
+- Farm assessments inherit the approximately 0.25-degree climate grid resolution.
+- The presence of annual maps does not establish actual locust outbreak occurrence in each mapped year.
+
+FAILED AND WARNING CHECKS
+--------------------------------------------------------------------------------
+FAIL | Validation outputs | spatial_out_of_fold_predictions.csv | /content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/10_model_validation/spatial_out_of_fold_predictions.csv
+FAIL | Validation outputs | spatial_fold_model_metrics.csv | /content/drive/MyDrive/LOCUST_RISK_MODEL_KENYA_2025_2040/10_model_validation/spatial_fold_model_metrics.csv
+WARNING | Farm assessment | Stage 14 assessment records | Valid farm assessments: 0
