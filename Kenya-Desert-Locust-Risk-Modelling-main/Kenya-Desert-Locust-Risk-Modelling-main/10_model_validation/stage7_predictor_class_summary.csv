@@ -1,5 +1,0 @@
-,Rainfall_mm,Rainfall_mm,Rainfall_mm,Rainfall_mm,Rainfall_mm,Rainfall_mm,Temperature_C,Temperature_C,Temperature_C,Temperature_C,Temperature_C,Temperature_C,WindSpeed_ms,WindSpeed_ms,WindSpeed_ms,WindSpeed_ms,WindSpeed_ms,WindSpeed_ms,NDVI,NDVI,NDVI,NDVI,NDVI,NDVI,EVI,EVI,EVI,EVI,EVI,EVI
-,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max,count,mean,median,std,min,max
-sample_type,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-background,741,973.661,651.873,1085.55,190.469,13526.312,741,24.677,26.159,4.071,11.366,30.09,741,2.583,2.74,1.325,0.148,5.653,741,0.438,0.414,0.171,-0.04,0.836,741,0.263,0.239,0.11,-0.001,0.56
-presence,37,992.786,974.087,309.536,474.491,1524.552,37,26.937,27.603,2.097,20.215,29.588,37,1.661,1.37,0.805,0.549,3.205,37,0.284,0.224,0.153,0.055,0.64,37,0.173,0.137,0.086,0.04,0.354
