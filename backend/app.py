@@ -79,6 +79,11 @@ def js(name):
     return send_from_directory(FRONTEND / "js", name)
 
 
+@app.route("/assets/<path:name>")
+def assets(name):
+    return send_from_directory(FRONTEND / "assets", name)
+
+
 @app.route("/vendor/<path:name>")
 def vendor(name):
     return send_from_directory(FRONTEND / "vendor", name, max_age=604800)
@@ -111,6 +116,11 @@ def kenya_counties():
     if not p.exists():
         return jsonify(error="Kenya county boundary file missing."), 404
     return send_file(p, mimetype="application/geo+json", max_age=86400)
+
+
+@app.route("/api/national")
+def national_results():
+    return send_file(DATA / "national.json", mimetype="application/json")
 
 
 @app.route("/api/boundary")
