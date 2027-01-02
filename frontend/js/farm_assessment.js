@@ -218,6 +218,7 @@ function clearFarm(showMessage = true) {
 }
 function currentFarmGeometry() {
   if (!farmPolygon) return null;
+  if (!farmPoints.length) return farmPolygon.toGeoJSON().features[0].geometry; // uploaded boundary
   const ring = farmPoints.map((p) => [p[0], p[1]]);
   if (ring.length) ring.push([...ring[0]]);
   return { type: "Polygon", coordinates: [ring] };
@@ -307,7 +308,7 @@ async function assessFarm() {
   button.disabled = true;
   farmEl("farm-results").textContent = "Analysing the drawn area against available research rasters…";
   try {
-    const response = await fetch("/api/farm/assess", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ year, geometry }) });
+    const response = await fetch("/api/farm/assess", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ year, geometry, scenario: farmEl("farm-scen").value }) });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || `Assessment failed (${response.status}).`);
     renderFarmResults(data);
@@ -324,15 +325,15 @@ function renderFarmResults(data) {
     return;
   }
   const heading = document.createElement("h3"); heading.textContent = data.status === "partial_coverage" ? "Partial research coverage" : "Assessment summary"; box.append(heading);
-  const coverage = document.createElement("p"); coverage.className = "small"; coverage.textContent = `${data.coverage_pct}% of polygon grid cells are covered by the current Lower Tana research raster (${data.valid_grid_cells} of ${data.polygon_grid_cells} cells).`; box.append(coverage);
+  const coverage = document.createElement("p"); coverage.className = "small"; coverage.textContent = `${data.coverage_pct}% of polygon grid cells are covered by the Kenya map (${data.valid_grid_cells} of ${data.polygon_grid_cells} cells).`; box.append(coverage);
   const score = document.createElement("p"); score.className = "farm-score"; score.textContent = data.mean_ensemble_score === null ? "–" : data.mean_ensemble_score.toFixed(4); box.append(score);
   const scoreLabel = document.createElement("p"); scoreLabel.className = "small"; scoreLabel.textContent = `Mean ensemble suitability score · ${data.year}`; box.append(scoreLabel);
   const table = document.createElement("table"); table.className = "farm-risk-table";
   data.risk_classes.forEach((c) => { const tr = document.createElement("tr"); const a = document.createElement("td"); a.innerHTML = `<span class="sw" style="background:${c.colour}"></span>`; const b = document.createElement("td"); b.textContent = c.name; const v = document.createElement("td"); v.textContent = `${c.percent_of_covered_cells}%`; tr.append(a,b,v); table.append(tr); });
   box.append(table);
-  const envTitle = document.createElement("h3"); envTitle.textContent = "Environmental summary"; box.append(envTitle);
-  const envTable = document.createElement("table");
-  data.environmental_summary.forEach((v) => { const tr = document.createElement("tr"); const a = document.createElement("td"); a.textContent = v.label; const b = document.createElement("td"); b.textContent = v.value.type === "mean" ? `${v.value.value} ${v.unit}` : `${v.value.label} (class ${v.value.code})`; tr.append(a,b); envTable.append(tr); });
-  box.append(envTable);
+  const canvas = document.createElement("canvas"); box.append(Object.assign(document.createElement("h3"), { textContent: "Climate outlook for this area, 2025–2040" }), canvas);
+  new Chart(canvas, { type: "line", data: { labels: Array.from({ length: 16 }, (_, k) => 2025 + k), datasets: [
+    { label: "SSP2-4.5", data: data.trend.ssp245, borderColor: "#d98c00" }, { label: "SSP5-8.5", data: data.trend.ssp585, borderColor: "#c0392b" }] },
+    options: { scales: { y: { beginAtZero: true } } } });
   const note = document.createElement("p"); note.className = "small farm-disclaimer"; note.textContent = data.limitation; box.append(note);
 }

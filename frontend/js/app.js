@@ -502,14 +502,14 @@ function chart(id, cfg) {
   S.charts[id] = new Chart($(id), cfg);
 }
 
-const RENDER = { dashboard: renderDashboard, national: () => window.initNationalOverview(), map: renderMapView, farm: () => initFarmAssessment(S.meta.years),
-                 environment: renderEnvironment, warning: renderWarning, climate: renderClimate, model: renderModel, about: () => {} };
+const RENDER = { dashboard: renderDashboard, map: renderMapView, farm: () => { initFarmAssessment([]); initYearList("farm"); },
+                 environment: renderEnvironment, warning: renderWarning, climate: () => renderAnnual(), model: renderModel, about: () => {} };
 function currentView() { const v = location.hash.replace("#", ""); return RENDER[v] ? v : "dashboard"; }
 function showView() {
   const v = currentView();
   document.querySelectorAll(".view").forEach((s) => { s.hidden = s.id !== `view-${v}`; });
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
-  document.querySelector(".year-box").style.visibility = v === "climate" || v === "about" ? "hidden" : "visible";
+  document.querySelector(".year-box").style.visibility = v === "climate" || v === "farm" || v === "about" ? "hidden" : "visible";
   RENDER[v]();
   Object.values(S.maps).forEach((m) => setTimeout(() => m.invalidateSize(), 50));
 }

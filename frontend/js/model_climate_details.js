@@ -141,7 +141,7 @@
   }
 
   async function loadClimate() {
-    const section = document.getElementById("view-climate");
+    const section = document.getElementById("old-climate");
     if (!section) return;
 
     const root = panel(
